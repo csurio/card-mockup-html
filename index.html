@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Generador de Mockups de Tarjeta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1 class="title">💳 Generador de Mockups de Tarjeta</h1>
+    <div class="tray">
+      <button id="btnPng" class="btn">Descargar PNG</button>
+      <button id="btnPdf" class="btn">Descargar PDF</button>
+      <button id="btnPrint" class="btn">Imprimir</button>
+      <button id="btnFlip" class="btn primary">Ver Frontal/Reverso</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- PREVIEW -->
+    <section class="stage">
+      <div class="cards" id="cards">
+        <!-- FRENTE -->
+        <div class="card card--front" id="cardFront">
+          <div class="layer-bg" id="frontBg"></div>
+          <div class="texture" id="frontTx"></div>
+          <div class="gloss"></div>
+
+          <!-- 1) Banco arriba-derecha -->
+          <div class="row row--top">
+            <div class="bank-name" id="bankName">BANK NAME</div>
+          </div>
+
+          <!-- 2) Centro: chip izq / contactless der -->
+          <div class="row row--center">
+            <div class="chip" aria-hidden="true"></div>
+            <div class="contactless" aria-hidden="true" title="contactless">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none"
+                   xmlns="http://www.w3.org/2000/svg" aria-label="contactless">
+               <path d="M5.6 9c1.3 1.7 1.3 5.3 0 7" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+               <path d="M8.1 7.6c2 2.6 2 7 0 9.6" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+               <path d="M10.7 6.2c2.7 3.6 2.7 8.8 0 12.4" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+               <path d="M13.4 4.8c3.4 4.6 3.4 10.9 0 15.5" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- 3) Número -->
+          <div class="row row--number">
+            <div class="digits" id="cardNumber">1234 5678 9876 5432</div>
+          </div>
+
+          <!-- 4) Vencimiento -->
+          <div class="row row--expiry">
+            <div class="label">VENCE</div>
+            <div class="value" id="exp">10/24</div>
+          </div>
+
+          <!-- 5) Nombre / Logo marca -->
+          <div class="row row--bottom">
+            <div class="value holder" id="holderName">NOMBRE APELLIDO</div>
+            <div class="brand brand--small" id="brandFront"></div>
+          </div>
+        </div>
+
+        <!-- REVERSO -->
+        <div class="card card--back" id="cardBack">
+          <div class="layer-bg" id="backBg"></div>
+          <div class="texture" id="backTx"></div>
+          <div class="gloss"></div>
+
+          <!-- Banda lectora full-bleed -->
+          <div class="black-strip"></div>
+
+          <!-- Firma + CVV -->
+          <div class="signature">
+            <span class="sign-box"></span>
+            <span class="cvv-box" id="cvv">999</span>
+          </div>
+
+          <!-- Bloque pegado abajo -->
+          <div class="row row--back-bottom">
+            <div>
+              <div class="label">NÚMERO</div>
+              <div class="value" id="cardNumberBack">1234 5678 9876 5432</div>
+            </div>
+            <div class="brand brand--small" id="brandBack"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="note">*Escala visual aproximada 85.6×53.98mm (CR80). Datos de ejemplo.</div>
+    </section>
+
+    <!-- FORM -->
+    <aside class="panel">
+      <form id="form" class="form-grid">
+        <div class="field col-span-2">
+          <label for="bank">Nombre banco</label>
+          <input id="bank" name="bank" placeholder="Banco Ejemplo" maxlength="28" />
+        </div>
+        <div class="field">
+          <label for="type">Tipo de tarjeta</label>
+          <select id="type" name="type">
+            <option value="credito">Crédito</option>
+            <option value="debito">Débito</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="brand">Marca</label>
+          <select id="brand" name="brand">
+            <option value="visa">VISA</option>
+            <option value="mc">Mastercard</option>
+            <option value="generic">Genérica</option>
+          </select>
+        </div>
+        <div class="field col-span-2">
+          <label for="number">Número de tarjeta</label>
+          <input id="number" name="number" inputmode="numeric"
+                 placeholder="0000 0000 0000 0000" maxlength="19" />
+        </div>
+        <div class="field">
+          <label for="name">Nombre del titular</label>
+          <input id="name" name="name" placeholder="Nombre Apellido" maxlength="26" />
+        </div>
+        <div class="field">
+          <label for="expiry">Vencimiento (MM/AA)</label>
+          <input id="expiry" name="expiry" placeholder="MM/AA" maxlength="5" />
+        </div>
+        <div class="field">
+          <label for="cvvInput">CVV</label>
+          <input id="cvvInput" name="cvv" inputmode="numeric" placeholder="000" maxlength="4" />
+        </div>
+
+        <div class="field col-span-2">
+          <label>Fondos / colores (elige uno)</label>
+          <div class="bg-picker" id="bgPicker"></div>
+        </div>
+      </form>
+    </aside>
+  </main>
+
+  <footer class="footer">Develop by csurio-dev 💗</footer>
+
+  <!-- libs -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
